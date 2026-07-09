@@ -26,6 +26,15 @@ prop {
 }
 
 prop {
+    api_name: "audit_mode_status"
+    prop_name: "persist.pcc.audit_mode.status"
+    type: Enum
+    enum_values: "off|limited|all"
+    scope: Internal
+    access: ReadWrite
+}
+
+prop {
     api_name: "audit_mode_max_log_files"
     prop_name: "persist.pcc.audit_mode.max_log_files"
     type: Integer
