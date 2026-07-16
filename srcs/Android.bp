@@ -36,6 +36,7 @@ sysprop_library {
         "com.android.virt",
         "com.android.wifi",
         "com.android.telephonycore",
+        "com.google.android.widevine.*",
     ],
     cpp: {
         min_sdk_version: "S",
