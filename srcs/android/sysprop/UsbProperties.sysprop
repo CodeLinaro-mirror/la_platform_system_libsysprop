@@ -49,6 +49,35 @@ prop {
     prop_name: "ro.usb.userspace.aoa.enabled"
 }
 
+# Used to indicate vendor support for USB host authorization.
+prop {
+    api_name: "isHostAuthorizationEnabled"
+    type: Boolean
+    scope: Internal
+    access: Readonly
+    prop_name: "usb.host.authorization.enabled"
+}
+
+# Used to indicate vendor support for USB4 and to enable PCI authorization.
+# This MUST be enabled in order to use USB4 mode selection below.
+prop {
+    api_name: "isUsb4PciAuthorizationEnabled"
+    type: Boolean
+    scope: Internal
+    access: Readonly
+    prop_name: "usb.usb4.pci_authorization.enabled"
+}
+
+# Used to indicate vendor support for USB4 mode selection. MUST also enable PCI
+# authorization in order to enable this feature.
+prop {
+    api_name: "isUsb4ModeSelectionEnabled"
+    type: Boolean
+    scope: Internal
+    access: Readonly
+    prop_name: "usb.usb4.mode_selection.enabled"
+}
+
 # Group [USB gadget configuration]
 #   This is a set of properties used for configuring the gadget functionality of
 #   the system. Some of this overlaps with functionality in IUsbGadgetHal and is
