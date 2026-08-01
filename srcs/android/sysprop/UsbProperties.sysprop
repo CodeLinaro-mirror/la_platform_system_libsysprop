@@ -1,0 +1,212 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+module: "android.sysprop.UsbProperties"
+owner: Platform
+
+# Persistently disables userspace AoA, overwriting `userspace_aoa_enabled`.
+# Used by userspace AoA debug settings.
+prop {
+    api_name: "force_disable_userspace_aoa"
+    type: Boolean
+    scope: Internal
+    access: ReadWrite
+    prop_name: "persist.sys.usb.force_disable_userspace_aoa"
+}
+
+# Group [Vendor configuration]
+#   This is a set of properties actively in use by vendors to describe the
+#   capability of the system.
+#
+# Selinux accessibility: system_vendor_config_prop
+
+# Used to indicate vendor support of UVC / DeviceAsWebcam.
+prop {
+    api_name: "uvc_enabled"
+    type: Boolean
+    scope: Internal
+    access: Readonly
+    prop_name: "ro.usb.uvc.enabled"
+}
+
+# Used to indicate vendor support of Userspace AoA.
+prop {
+    api_name: "userspace_aoa_enabled"
+    type: Boolean
+    scope: Internal
+    access: Readonly
+    prop_name: "ro.usb.userspace.aoa.enabled"
+}
+
+# Group [USB gadget configuration]
+#   This is a set of properties used for configuring the gadget functionality of
+#   the system. Some of this overlaps with functionality in IUsbGadgetHal and is
+#   subject to deprecation.
+#
+# Selinux accessibility: system_public_prop
+# Caveat: Only vendor_init is allowed to set.
+
+# Legacy property to configure USB gadget. Prefer to use IUsbGadget HAL instead.
+#
+# This property was used to change the currently active gadget. Another similar
+# property, 'persist.sys.usb.config', was used to store the default USB
+# configuration.
+#
+# Currently in use by init/recovery and legacy gadget HAL. On deprecation path.
+prop {
+    api_name: "config"
+    type: String
+    scope: Public
+    access: ReadWrite
+    prop_name: "sys.usb.config"
+}
+
+# Legacy property to enable the use of configfs. Prefer to use IUsbGadget HAL instead.
+#
+# Currently in use by init/recovery and legacy gadget HAL. On deprecation path.
+prop {
+    api_name: "configfs"
+    type: Integer
+    scope: Public
+    access: ReadWrite
+    prop_name: "sys.usb.configfs"
+}
+
+# Legacy property indicating active state of the USB gadget. Prefer to use IUsbGadget HAL instead.
+#
+# Currently in use by init/recovery and legacy gadget HAL. On deprecation path.
+prop {
+    api_name: "state"
+    type: String
+    scope: Public
+    access: Readonly
+    prop_name: "sys.usb.state"
+}
+
+# DEPRECATED: Legacy property for setting usb radio config.
+prop {
+    api_name: "usbradio_config"
+    type: String
+    scope: Public
+    access: ReadWrite
+    prop_name: "persist.sys.usb.usbradio.config"
+}
+
+# UDC controller for the ConfigFS USB Gadgets. This is actively used and is
+# required for supporting the modern Gadget HAL.
+prop {
+    api_name: "controller"
+    type: String
+    scope: Public
+    access: Readonly
+    prop_name: "sys.usb.controller"
+}
+
+# Group [MTP configuration]
+#   This is a set of properties used for configuring MTP functionality.
+#
+# Selinux accessibility: system_public_prop
+# Caveat: Only vendor_init is allowed to set.
+
+# Control property for MTP.
+#
+# On deprecation path alongside aio_compat.
+prop {
+    api_name: "mtp_batchcancel"
+    type: Boolean
+    scope: Internal
+    access: Readonly
+    prop_name: "sys.usb.mtp.batchcancel"
+}
+
+# MTP device property (0xD407) to identify the current device type.
+prop {
+    api_name: "mtp_device_type"
+    type: Integer
+    scope: Internal
+    access: Readonly
+    prop_name: "sys.usb.mtp.device_type"
+}
+
+# Group [FunctionFS configuration]
+#   This is a set of properties used for exposing functionfs settings.
+#
+# Selinux accessibility: system_public_prop
+# Caveat: Only vendor_init is allowed to get or set.
+
+# DEPRECATED - FunctionFS - AsyncIO compatibility (only needed for kernel older
+# than 3.18).
+prop {
+    api_name: "ffs_aio_compat"
+    type: Boolean
+    scope: Internal
+    access: Readonly
+    prop_name: "sys.usb.ffs.aio_compat"
+}
+
+# FunctionFS - IO Uring is enabled
+#
+# On deprecation path as this should become the default on newer kernels (5.6
+# and later).
+prop {
+    api_name: "ffs_io_uring_enabled"
+    type: Boolean
+    scope: Internal
+    access: Readonly
+    prop_name: "sys.usb.ffs.io_uring_enabled"
+}
+
+# DEPRECATED - FunctionFS - Max read size
+#
+# Only in use alongside `aio_compat`.
+prop {
+    api_name: "ffs_max_read"
+    type: Integer
+    scope: Internal
+    access: Readonly
+    prop_name: "sys.usb.ffs.max_read"
+}
+
+# DEPRECATED - FunctionFS - Max write size
+#
+# Only in use alongside `aio_compat`.
+prop {
+    api_name: "ffs_max_write"
+    type: Integer
+    scope: Internal
+    access: Readonly
+    prop_name: "sys.usb.ffs.max_write"
+}
+
+# Legacy: FunctionFS - Ready for communication
+#
+# Used in fastboot/init/recovery to know when FFS is ready for read/write.
+prop {
+    api_name: "ffs_ready"
+    type: Boolean
+    scope: Internal
+    access: ReadWrite
+    prop_name: "sys.usb.ffs.ready"
+}
+
+# Legacy FunctionFS - MTP is ready for communication.
+#
+# On deprecation path as this is currently unused anywhere.
+prop {
+    api_name: "ffs_mtp_ready"
+    type: Boolean
+    scope: Internal
+    access: ReadWrite
+    prop_name: "sys.usb.ffs.mtp.ready"
+}
